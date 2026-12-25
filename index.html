@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Weather Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="container">
+    <header>
+      <h1>Weather Dashboard</h1>
+      <div class="units" role="group" aria-label="Temperature unit">
+        <button type="button" data-unit="C" aria-pressed="true">°C</button>
+        <button type="button" data-unit="F" aria-pressed="false">°F</button>
+      </div>
+    </header>
+
+    <form id="search-form" class="row">
+      <label for="city" class="sr-only">City name</label>
+      <input id="city" type="search" placeholder="Search a city, e.g. Mumbai or London,GB" autocomplete="off" required>
+      <button type="submit">Search</button>
+    </form>
+
+    <details id="key-panel">
+      <summary>API key settings</summary>
+      <p>Paste a free <a href="https://home.openweathermap.org/api_keys" target="_blank" rel="noopener">OpenWeatherMap API key</a>. It is saved only in this browser.</p>
+      <form id="key-form" class="row">
+        <label for="api-key" class="sr-only">API key</label>
+        <input id="api-key" type="password" placeholder="Your API key" autocomplete="off" required>
+        <button type="submit">Save key</button>
+      </form>
+    </details>
+
+    <p id="status" role="status" aria-live="polite"></p>
+
+    <div id="dashboard" hidden>
+      <section class="card current">
+        <div>
+          <h2 id="place"></h2>
+          <p id="local-time" class="muted"></p>
+          <p id="temp" class="temp"></p>
+          <p id="description"></p>
+        </div>
+        <img id="icon" alt="" width="120" height="120">
+        <dl id="details"></dl>
+      </section>
+
+      <h2>Five-day forecast</h2>
+      <section id="forecast" class="forecast"></section>
+
+      <section class="card">
+        <h2>Temperature, every 3 hours</h2>
+        <div class="chart"><canvas id="temp-chart" role="img" aria-label="Line chart of forecast temperature"></canvas></div>
+      </section>
+
+      <div class="chart-grid">
+        <section class="card">
+          <h2>Daily high and low</h2>
+          <div class="chart"><canvas id="range-chart" role="img" aria-label="Bar chart of daily high and low temperatures"></canvas></div>
+        </section>
+        <section class="card">
+          <h2>Chance of rain or snow</h2>
+          <div class="chart"><canvas id="rain-chart" role="img" aria-label="Bar chart of daily precipitation chance"></canvas></div>
+        </section>
+      </div>
+    </div>
+
+    <footer class="muted">Data from <a href="https://openweathermap.org/" target="_blank" rel="noopener">OpenWeatherMap</a></footer>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
