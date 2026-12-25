@@ -1,6 +1,6 @@
-// Optional: put your key here so visitors don't have to enter one.
-// WARNING: anything in this file is public once it is on GitHub.
-const DEFAULT_API_KEY = "3ccacd1da0e9b06f0c345829da1eb201";
+// Paste your OpenWeatherMap key between the quotes.
+// It will be visible to anyone, so use a free-plan key only.
+const API_KEY = "PASTE_YOUR_KEY_HERE";
 
 const API = "https://api.openweathermap.org";
 const $ = (id) => document.getElementById(id);
@@ -11,7 +11,6 @@ const store = {
   set(key, value) { try { localStorage.setItem(key, value); } catch { /* ignore */ } },
 };
 
-let apiKey = store.get("owmKey") || DEFAULT_API_KEY;
 let unit = store.get("unit") === "F" ? "F" : "C";
 let data = null;       // last successful result, reused when the unit changes
 let latestRequest = 0; // lets us ignore slow, out-of-date responses
@@ -22,7 +21,7 @@ const charts = {};
 
 async function getJSON(path, params) {
   const url = new URL(path, API);
-  url.search = new URLSearchParams({ ...params, appid: apiKey });
+  url.search = new URLSearchParams({ ...params, appid: API_KEY.trim() });
 
   let response;
   try {
@@ -31,7 +30,7 @@ async function getJSON(path, params) {
     throw new Error("Network error. Check your internet connection.");
   }
   if (response.status === 401) {
-    throw new Error("API key rejected. Check it, or wait a while if you just created it.");
+    throw new Error("The weather service rejected the API key. Please try again later.");
   }
   if (response.status === 429) throw new Error("Too many requests. Wait a minute and try again.");
   if (!response.ok) throw new Error(`Weather service error (${response.status}).`);
@@ -40,12 +39,6 @@ async function getJSON(path, params) {
 
 async function search(query) {
   lastQuery = query;
-  if (!apiKey) {
-    $("key-panel").open = true;
-    showStatus("Add your API key first.", true);
-    return;
-  }
-
   const request = ++latestRequest;
   showStatus("Loading…");
 
@@ -241,16 +234,6 @@ $("search-form").addEventListener("submit", (event) => {
   if (query) search(query);
 });
 
-$("key-form").addEventListener("submit", (event) => {
-  event.preventDefault();
-  apiKey = $("api-key").value.trim();
-  if (!apiKey) return;
-  store.set("owmKey", apiKey);
-  $("api-key").value = "";
-  $("key-panel").open = false;
-  search(lastQuery || "New Delhi");
-});
-
 updateUnitButtons();
-if (apiKey) search(lastQuery || "New Delhi");
-else $("key-panel").open = true;
+search(lastQuery || "New Delhi");
+
