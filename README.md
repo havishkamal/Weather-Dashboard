@@ -13,14 +13,8 @@ Built with HTML, CSS, JavaScript, [Chart.js](https://www.chartjs.org/) and the
 - Works on phones and desktops
 
 ## Setup
-1. Sign up at openweathermap.org and copy your key from **API keys**.
-2. Open the site and paste the key under **API key settings**.
-
-A new key can take a while to start working.
-
-## About the API key
-This is a static site, so any key written into `script.js` is visible to everyone.
-By default each visitor enters their own key, which stays in their browser.
+Paste your free OpenWeatherMap key into `API_KEY` at the top of `script.js`.
+The key is public on a static site, so use a free-plan key only.
 
 ## Run locally
 Open `index.html`, or run `python -m http.server` and visit http://localhost:8000.
