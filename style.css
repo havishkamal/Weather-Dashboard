@@ -49,9 +49,6 @@ button {
 .units button { background: var(--card); color: var(--muted); padding: 8px 14px; }
 .units button[aria-pressed="true"] { background: var(--accent); color: #082f49; }
 
-details { margin-top: 10px; color: var(--muted); }
-summary { cursor: pointer; }
-details p { margin: 8px 0; }
 
 #status { min-height: 1.5em; margin: 12px 0; }
 #status.error { color: #fca5a5; }
