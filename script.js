@@ -1,6 +1,6 @@
 // Optional: put your key here so visitors don't have to enter one.
 // WARNING: anything in this file is public once it is on GitHub.
-const DEFAULT_API_KEY = "";
+const DEFAULT_API_KEY = "3ccacd1da0e9b06f0c345829da1eb201";
 
 const API = "https://api.openweathermap.org";
 const $ = (id) => document.getElementById(id);
