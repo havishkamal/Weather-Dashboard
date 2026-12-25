@@ -1,6 +1,6 @@
 // Paste your OpenWeatherMap key between the quotes.
 // It will be visible to anyone, so use a free-plan key only.
-const API_KEY = "PASTE_YOUR_KEY_HERE";
+const API_KEY = "3ccacd1da0e9b06f0c345829da1eb201";
 
 const API = "https://api.openweathermap.org";
 const $ = (id) => document.getElementById(id);
